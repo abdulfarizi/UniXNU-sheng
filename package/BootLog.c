@@ -27,114 +27,114 @@ extern int vsnprintf(char *, size_t, const char *, va_list);
 #include <IOKit/IOLib.h>
 
 // Board diagnostic formats use the collection's read-only constant segment.
-static const char boot_log_touch_cost_format[] __attribute__((section("__DATA_CONST,__const"))) = "[touch cost] irq armed=%u n=%u spurious=%u | wakes=%u peeks=%u stale=%u bad=%u reads=%u frames=%u | ms peek=%u read=%u process=%u";
-static const char boot_log_cpu_gov_format[] __attribute__((section("__DATA_CONST,__const"))) = "[cpu gov] d0 changes=%u mhz=%u busy=%u%% | d1 changes=%u mhz=%u busy=%u%% | d2 changes=%u mhz=%u busy=%u%% | boosts=%u frame=%u/%uw";
-static const char boot_log_cpu_ramp_format[] __attribute__((section("__DATA_CONST,__const"))) = "[cpu ramp] 10s windows 90%% busy/below top vote, run %% of vote: d0 %u/%u %u%% | d1 %u/%u %u%% | d2 %u/%u %u%%";
-static const char boot_log_touch_spi_format[] __attribute__((section("__DATA_CONST,__const"))) = "[touch spi] wait=%u attach=%x irqs=%u slept=%u by irq=%u by deadline=%u wait mean=%uus max=%uus";
-static const char boot_log_bluetooth_format[] __attribute__((section("__DATA_CONST,__const"))) = "[bluetooth] state=%llu error=%lld phase=%llu baud=%llu tx=%llu rx=%llu irq=%llu timeout=%llu sleep=%llu smmu=%llu/%llu fsr=%llx fw=%llx qup=%llx votes=%llx soc=%llx rompatch=%llx power=%llx owners=%llx";
-static const char boot_log_bluetooth_uart_format[] __attribute__((section("__DATA_CONST,__const"))) = "[bluetooth uart] fault=%llx/%llx/%llx/%llx malformed=%llu unmatched=%llu dma=%llu/%llu errors=%llu/%llu loop=%llx/%llx";
-static const char boot_log_bluetooth_ibs_format[] __attribute__((section("__DATA_CONST,__const"))) = "[bluetooth ibs] wake_ind=%llu wake_ack=%llu sleep_ind=%llu reverts=%llu refused=%llu unarmed=%llu cancel_timeouts=%llu wakes=%llu";
-static const char boot_log_bluetooth_scan_format[] __attribute__((section("__DATA_CONST,__const"))) = "[bluetooth scan] sent/reply/status inquiry=%u/%u/%u legacy-param=%u/%u/%u legacy-enable=%u/%u/%u ext-param=%u/%u/%u ext-enable=%u/%u/%u reports=%u/%u/%u";
-static const char boot_log_bluetooth_boot_format[] __attribute__((section("__DATA_CONST,__const"))) = "[bluetooth boot] pins=%x/%x pre-tx-rx=%u status=%x m=%x s=%x tx=%x rx=%x fifo=%x rxlen=%u tlv=%x final=%x";
-static const char boot_log_touch_hold_format[] __attribute__((section("__DATA_CONST,__const"))) = "[touch hold] bridged=%u lifts none=%u far=%u weak=%u palm=%u taken=%u frames t2=%u t4=%u merges=%u peaks=%u full=%u ref=%u";
-static const char boot_log_adsp_format[] __attribute__((section("__DATA_CONST,__const"))) = "[adsp] st=%d err=%d irq=%d slave=%x items=%x qmp=%x rsc=%x fw=%dK rdy=%dms rx=%d tx=%d ch=%x unk=%d scm=%d/%x votes=%x";
-static const char boot_log_battery_format[] __attribute__((section("__DATA_CONST,__const"))) = "[battery] st=%d pct=%d mv=%d ma=%d temp=%d fl=%x cyc=%d ans=%d to=%x ntf=%d usb=%d full=%d design=%d cycles=%d drop=%x refuse=%d";
-static const char boot_log_wc_format[] __attribute__((section("__DATA_CONST,__const"))) = "[wc] audited=%u lines=%u dirty=%u reset=%u reassert_ms=%llu | maintenance passes=%llu ms=%llu MiB=%llu";
-static const char boot_log_maint_format[] __attribute__((section("__DATA_CONST,__const"))) = "[maint] alloc %llu/%llu map %llu/%llu submit %llu/%llu unmap %llu/%llu complete %llu/%llu table %llu/%llu diag %llu/%llu | imports uncached %u cached %u";
-static const char boot_log_gpu_pool_format[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu pool] arg %u ranges %u (refused %u) total %u KiB free %u (lowest %u) | alive %u grants %u KiB | served %u freed %u retired %u (%u KiB) | board %u/%u %u KiB %x stock-reserved %u KiB";
-static const char boot_log_gpu_pool_fallback_format[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu pool fallback] no range %u | too large %u | exhausted %u | fragmented %u | limit %u | no metadata %u | kind %u | scrub %u || zero %llums %llu KiB, cache pass %llums %llu KiB";
-static const char boot_log_maint_walk_format[] __attribute__((section("__DATA_CONST,__const"))) = "[maint walk] submissions=%llu visited=%llu held=%llu | completions=%llu visited=%llu | reclassified=%llu reassert visited=%llu | sync skipped map=%u unmap=%u | sync audit n=%u lines=%u dirty=%u stale=%u distrusted=%u fail=%x | all=%u";
-static const char boot_log_gpu_dcvs_format[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu dcvs] level=%u changes=%u failed=%u busy=%u%% at 220:%u 295:%u 348:%u 401:%u 475:%u 550:%u 615:%u 680:%u boosts touch=%u wake=%u";
-static const char boot_log_gpu_dcvs_why_format[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu dcvs why] span=%u sat=%u need=%u step=%u rest=%u touch=%u wake=%u floor=%u failed=%u | 10s win=%u work=%u faint=%u ring=%u max=%uus@%u rests=%u";
-static const char boot_log_wifi_more_format[] __attribute__((section("__DATA_CONST,__const"))) = " pins=%06x pwr=%x pcs=%x dbg0=%x dbg1=%x ep=%08x ms=%u wlan=%08x perst=%08x clkreq=%08x rails=%x rsc=%08x tcs=%x/%x/%x/%x rsctest=%x/%x/%x";
-static const char boot_log_wifi_cfg_format[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-cfg] first(at %u): ep=%08x cmd=%08x bar0=%08x bar1=%08x lnk=%08x dbg0=%08x mem=%08x rcmd=%08x | end: ep=%08x cmd=%08x bar0=%08x bar1=%08x lnk=%08x dbg0=%08x mem=%08x rcmd=%08x restored=%u";
-static const char boot_log_wifi_ev_format[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-ev%u] er0: %08x %08x %08x %08x | %08x %08x %08x %08x er1: %08x %08x %08x %08x ctx rp/wp: %x/%x %x/%x sink: %08x %08x bhie: addrlo=%x hi=%x size=%x db=%x status=%x";
-static const char boot_log_wifi_ep_format[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-ep] st=%u bar0-mask=%08x bar0=%08x cmd=%08x rp-mem=%08x mhi: len=%x ver=%x cfg=%x bhioff=%x bhieoff=%x ctrl=%x status=%x bhi: ver=%x exec=%x st=%x err=%x";
-static const char boot_log_wifi_mhi_format[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-mhi] step=%d smmu=%x part=%x amss=%u segs=%u boot=%x ee=%x state=%x bhi-status=%x bhi-err=%x dbg=%x.%x.%x mhistatus=%x ms=%u bhie=%x";
-static const char boot_log_dpu_ctl0_format[] __attribute__((section("__DATA_CONST,__const"))) = "[dpu ctl0] top=%x start=%x fetch=%x intf flush=%x pipes=%x layers=%x master=%x | tear i1 %x/%x i2 %x/%x | flush test %x->%x %dus end %x frames %u..%u";
-static const char boot_log_direct_scanout_flips_format[] __attribute__((section("__DATA_CONST,__const"))) = " | flips %u mapped %u mapfail %u latch>50ms %u max %uus mean %uus released %u copied %u to boot %u | held for the GPU %u total %uus longest %uus waits>=250ms %u waits>=8ms %u";
-static const char boot_log_swap_stats_format[] __attribute__((section("__DATA_CONST,__const"))) = "[swap stats] validated %u kicks %u refused(in flight %u not ready %u no head %u latch %u) fence waits %u copy %u blank %u flips %u latches %u retires %u slow %u longest %uus max depth %u | rings tl=%u stall=%u dcvs=%u | scanout waits deadline %u int %u other %u woken %u";
-static const char boot_log_dpu_smmu_format[] __attribute__((section("__DATA_CONST,__const"))) = "[dpu smmu] %x scr0=%x idr0=%x idr1=%x | 1c00 %x %x %x cbar=%x/%x sctlr=%x ttbr0=%x%08x tcr=%x fsr=%x | 1c02 %x %x %x cbar=%x/%x sctlr=%x ttbr0=%x%08x tcr=%x fsr=%x";
-static const char boot_log_dc_fmt_00[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu preempt] %s trig %u done %u skip %u fault %u disjoint %u wptr %u last %uus | loaded %u flight %u cntl %x | check %x %x %x %x %x f%u | dead %u rescues %u | rec0 rptr %x wptr %x err %x info %x | rec1 rptr %x wptr %x err %x info %x | cpsw irq %u last %x | switches logged %u | nudges %u";
-static const char boot_log_dc_fmt_03[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu kick] n=%u fence=%u pending=%uus moved=%x retired after=%uus | pid=%u ibs=%u ring=%u pri=%d KiB=%u | first ib1 %x:%x rem %u ib2 rem %u | at ib1 %x:%x rem %u ib2 rem %u | +500us ib1 %x:%x rem %u ib2 rem %u";
-static const char boot_log_dc_fmt_04[] __attribute__((section("__DATA_CONST,__const"))) = "SHSTG001\ntag=%s\nsequence=%llu\npid=%d\nthread=%llu\nstage=%s\nphysical=%llu\nvirtual=%llu\nabsolute=%llu\nfrequency=%llu\ntimer_ctl=%llx\ntimer_deadline=%llu\ndaif=%llx\npending=%llx\ncaller=%llx\n";
-static const char boot_log_dc_fmt_07[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu recovery] hangs %u restarts %u failed %u fence %u status %x replayed %u guilty %u kernel %u | board %u step %u st %x rbbm %x | faults ended %u last fsr %x far %x:%x fsynr %x";
-static const char boot_log_dc_fmt_11[] __attribute__((section("__DATA_CONST,__const"))) = "[bo memory] system %u BOs %u spans, refused %u (last %x), live %u MiB (peak %u) | kernel %u BOs | import spans %u | contiguous %u refused %u | freed after the lock %u";
-static const char boot_log_dc_fmt_13[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu tables] mode %u aperture %x/%x check %x | cp %u cpu %u made %u freed %u live %u peak %u fail %x step %u | pages %u taken %u freed %u refused %u ias %u";
-static const char boot_log_dc_fmt_15[] __attribute__((section("__DATA_CONST,__const"))) = "[edge queued] E idle, P kept fp/fg/in/df/ut/bg %u/%u/%u/%u/%u/%u none %u own %u | P idle, E kept fp/fg/in/df/ut/bg %u/%u/%u/%u/%u/%u none %u own %u";
-static const char boot_log_dc_fmt_16[] __attribute__((section("__DATA_CONST,__const"))) = "[charger auth] state=%d attach=%d result=%d last=%d gauges=%x adapter=%d pending=%x read=%d write=%d errors=%d timeout=%d retry=%d host=%d valid=%x";
-static const char boot_log_dc_fmt_17[] __attribute__((section("__DATA_CONST,__const"))) = "[charger] on=%d type=%d adap=%d real=%d icl=%d max=%d mv=%d ma=%d st=%d ct=%d lvl=%d fcc=%d w=%d auth=%x lim=%x res=%d";
-static const char boot_log_dc_fmt_18[] __attribute__((section("__DATA_CONST,__const"))) = "[charger pd] svid=%x pdo2=%x id=%x apdo=%d watts=%d fast=%d quick=%d pps_ptf=%d fg_fast=%d version=%x adapter_mv=%d adapter_temp=%d";
-static const char boot_log_dc_fmt_19[] __attribute__((section("__DATA_CONST,__const"))) = "[charger pumps] ok=%d/%d bus_current=%d/%d bus_voltage=%d battery_voltage=%d";
-static const char boot_log_dc_fmt_20[] __attribute__((section("__DATA_CONST,__const"))) = "[audio] st=%d status=%d ans=%d map=%x sent=%d done=%d amps=%x lock=%x err=%x smmu=%x bus=%x/%x op=%x i2cfail=%d starts=%x serve=%dms";
-static const char boot_log_dc_fmt_21[] __attribute__((section("__DATA_CONST,__const"))) = "[amps] %x/%x/%x/%x %x/%x/%x/%x %x/%x/%x/%x %x/%x/%x/%x %x/%x/%x/%x %x/%x/%x/%x";
-static const char boot_log_dc_fmt_22[] __attribute__((section("__DATA_CONST,__const"))) = "[audio-glink] sent=%d deferred=%d refused=%d queued=%d asked=%d intents=%d largest=%d lastlen=%d";
-static const char boot_log_dc_fmt_23[] __attribute__((section("__DATA_CONST,__const"))) = "[audio-service] st=%d opens=%d closes=%d requests=%d refused=%d maps=%d press=%d peak=%d/%d late=%u holes=%u written=%llu";
-static const char boot_log_dc_fmt_24[] __attribute__((section("__DATA_CONST,__const"))) = "[audio-io] ahead=%d..%d behind=%d..%d frames=%u writes=%u overlap=%u/%u total=%u gaps=%u/%u int=%u/%u/%u/%u/%u/%u skew=%d..%d";
-static const char boot_log_dc_fmt_25[] __attribute__((section("__DATA_CONST,__const"))) = "[audio-thread] pri=%d base=%d min=%d policy=%d tc=%d period=%u comp=%u constraint=%u clock=%u/%d";
-static const char boot_log_dc_fmt_26[] __attribute__((section("__DATA_CONST,__const"))) = "[audio-sync] play resync=%d drift=%d..%d lead=%d capture resync=%d short=%d passed=%d";
-static const char boot_log_dc_fmt_27[] __attribute__((section("__DATA_CONST,__const"))) = "[mic] st=%d prm=%x rail=%d swr=%x link=%x slaves=%x id=%x/%x efuse=%x scp=%x txclk=%x vaclk=%x irq=%x params=%x rdto=%d ms=%d";
-static const char boot_log_dc_fmt_28[] __attribute__((section("__DATA_CONST,__const"))) = "[mic capture] st=%d status=%d asked=%d back=%d bytes=%d peak=%d mean=%d nonzero=%d";
-static const char boot_log_dc_fmt_29[] __attribute__((section("__DATA_CONST,__const"))) = "[mic regs] tx %x %x %x %x va %x %x %x swr %x %x %x %x %x %x %x pin %x slew %x";
-static const char boot_log_dc_fmt_30[] __attribute__((section("__DATA_CONST,__const"))) = "[timebase] frequency=%llu physical=%llu virtual=%llu absolute=%llu second=%llu scale=%u/%u";
-static const char boot_log_dc_fmt_31[] __attribute__((section("__DATA_CONST,__const"))) = "D st=%u hdr=%u gpt=%x/%x lba=%llx pres=%llu ld=%llu wr=%llu cm=%llu er=%llu pages=%llu";
-static const char boot_log_dc_fmt_32[] __attribute__((section("__DATA_CONST,__const"))) = "DIO wb=%u rd=%llu/%lluM/%llums wr=%llu/%lluM/%llums gate=%llums max=%lluus fl=%llu/%llums/%llu tf=%llu";
-static const char boot_log_dc_fmt_33[] __attribute__((section("__DATA_CONST,__const"))) = "A files=%d wr=%d same=%d fail=%d err=%d mount=%d/%d mount2=%d/%d mount3=%d/%d mount4=%d/%d mount5=%d/%d";
-static const char boot_log_dc_fmt_34[] __attribute__((section("__DATA_CONST,__const"))) = "K st=%d err=%x se=%x rom=%x fw=%dms irq=%d fr=%d rep=%x att=%x hall=%x en=%d i2c=%d/%x bus=%d cmd=%d auth=%x palm=%d";
-static const char boot_log_dc_fmt_35[] __attribute__((section("__DATA_CONST,__const"))) = "KP reports=%u idle=%u fingers=%u mixed=%u palms=%u/%u/%u beyond=%u more=%u pairs=%u travel=%u x%d-%d y%d-%d kept=%u";
-static const char boot_log_dc_fmt_36[] __attribute__((section("__DATA_CONST,__const"))) = "L st=%d req=%d lvl=%d a=%d b=%d xerr=%d irq=%x ea=%x eb=%x err=%d goal=%d fade=%d";
-static const char boot_log_dc_fmt_37[] __attribute__((section("__DATA_CONST,__const"))) = "[idle] cleared=%u refused=%u enter=%u/%u/%u/%u/%u/%u/%u/%u disallowed=%u/%u/%u/%u/%u/%u/%u/%u";
+static const char boot_log_touch_cost_format[] __attribute__((section("__DATA,__firmware"))) = "[touch cost] irq armed=%u n=%u spurious=%u | wakes=%u peeks=%u stale=%u bad=%u reads=%u frames=%u | ms peek=%u read=%u process=%u";
+static const char boot_log_cpu_gov_format[] __attribute__((section("__DATA,__firmware"))) = "[cpu gov] d0 changes=%u mhz=%u busy=%u%% | d1 changes=%u mhz=%u busy=%u%% | d2 changes=%u mhz=%u busy=%u%% | boosts=%u frame=%u/%uw";
+static const char boot_log_cpu_ramp_format[] __attribute__((section("__DATA,__firmware"))) = "[cpu ramp] 10s windows 90%% busy/below top vote, run %% of vote: d0 %u/%u %u%% | d1 %u/%u %u%% | d2 %u/%u %u%%";
+static const char boot_log_touch_spi_format[] __attribute__((section("__DATA,__firmware"))) = "[touch spi] wait=%u attach=%x irqs=%u slept=%u by irq=%u by deadline=%u wait mean=%uus max=%uus";
+static const char boot_log_bluetooth_format[] __attribute__((section("__DATA,__firmware"))) = "[bluetooth] state=%llu error=%lld phase=%llu baud=%llu tx=%llu rx=%llu irq=%llu timeout=%llu sleep=%llu smmu=%llu/%llu fsr=%llx fw=%llx qup=%llx votes=%llx soc=%llx rompatch=%llx power=%llx owners=%llx";
+static const char boot_log_bluetooth_uart_format[] __attribute__((section("__DATA,__firmware"))) = "[bluetooth uart] fault=%llx/%llx/%llx/%llx malformed=%llu unmatched=%llu dma=%llu/%llu errors=%llu/%llu loop=%llx/%llx";
+static const char boot_log_bluetooth_ibs_format[] __attribute__((section("__DATA,__firmware"))) = "[bluetooth ibs] wake_ind=%llu wake_ack=%llu sleep_ind=%llu reverts=%llu refused=%llu unarmed=%llu cancel_timeouts=%llu wakes=%llu";
+static const char boot_log_bluetooth_scan_format[] __attribute__((section("__DATA,__firmware"))) = "[bluetooth scan] sent/reply/status inquiry=%u/%u/%u legacy-param=%u/%u/%u legacy-enable=%u/%u/%u ext-param=%u/%u/%u ext-enable=%u/%u/%u reports=%u/%u/%u";
+static const char boot_log_bluetooth_boot_format[] __attribute__((section("__DATA,__firmware"))) = "[bluetooth boot] pins=%x/%x pre-tx-rx=%u status=%x m=%x s=%x tx=%x rx=%x fifo=%x rxlen=%u tlv=%x final=%x";
+static const char boot_log_touch_hold_format[] __attribute__((section("__DATA,__firmware"))) = "[touch hold] bridged=%u lifts none=%u far=%u weak=%u palm=%u taken=%u frames t2=%u t4=%u merges=%u peaks=%u full=%u ref=%u";
+static const char boot_log_adsp_format[] __attribute__((section("__DATA,__firmware"))) = "[adsp] st=%d err=%d irq=%d slave=%x items=%x qmp=%x rsc=%x fw=%dK rdy=%dms rx=%d tx=%d ch=%x unk=%d scm=%d/%x votes=%x";
+static const char boot_log_battery_format[] __attribute__((section("__DATA,__firmware"))) = "[battery] st=%d pct=%d mv=%d ma=%d temp=%d fl=%x cyc=%d ans=%d to=%x ntf=%d usb=%d full=%d design=%d cycles=%d drop=%x refuse=%d";
+static const char boot_log_wc_format[] __attribute__((section("__DATA,__firmware"))) = "[wc] audited=%u lines=%u dirty=%u reset=%u reassert_ms=%llu | maintenance passes=%llu ms=%llu MiB=%llu";
+static const char boot_log_maint_format[] __attribute__((section("__DATA,__firmware"))) = "[maint] alloc %llu/%llu map %llu/%llu submit %llu/%llu unmap %llu/%llu complete %llu/%llu table %llu/%llu diag %llu/%llu | imports uncached %u cached %u";
+static const char boot_log_gpu_pool_format[] __attribute__((section("__DATA,__firmware"))) = "[gpu pool] arg %u ranges %u (refused %u) total %u KiB free %u (lowest %u) | alive %u grants %u KiB | served %u freed %u retired %u (%u KiB) | board %u/%u %u KiB %x stock-reserved %u KiB";
+static const char boot_log_gpu_pool_fallback_format[] __attribute__((section("__DATA,__firmware"))) = "[gpu pool fallback] no range %u | too large %u | exhausted %u | fragmented %u | limit %u | no metadata %u | kind %u | scrub %u || zero %llums %llu KiB, cache pass %llums %llu KiB";
+static const char boot_log_maint_walk_format[] __attribute__((section("__DATA,__firmware"))) = "[maint walk] submissions=%llu visited=%llu held=%llu | completions=%llu visited=%llu | reclassified=%llu reassert visited=%llu | sync skipped map=%u unmap=%u | sync audit n=%u lines=%u dirty=%u stale=%u distrusted=%u fail=%x | all=%u";
+static const char boot_log_gpu_dcvs_format[] __attribute__((section("__DATA,__firmware"))) = "[gpu dcvs] level=%u changes=%u failed=%u busy=%u%% at 220:%u 295:%u 348:%u 401:%u 475:%u 550:%u 615:%u 680:%u boosts touch=%u wake=%u";
+static const char boot_log_gpu_dcvs_why_format[] __attribute__((section("__DATA,__firmware"))) = "[gpu dcvs why] span=%u sat=%u need=%u step=%u rest=%u touch=%u wake=%u floor=%u failed=%u | 10s win=%u work=%u faint=%u ring=%u max=%uus@%u rests=%u";
+static const char boot_log_wifi_more_format[] __attribute__((section("__DATA,__firmware"))) = " pins=%06x pwr=%x pcs=%x dbg0=%x dbg1=%x ep=%08x ms=%u wlan=%08x perst=%08x clkreq=%08x rails=%x rsc=%08x tcs=%x/%x/%x/%x rsctest=%x/%x/%x";
+static const char boot_log_wifi_cfg_format[] __attribute__((section("__DATA,__firmware"))) = "[wifi-cfg] first(at %u): ep=%08x cmd=%08x bar0=%08x bar1=%08x lnk=%08x dbg0=%08x mem=%08x rcmd=%08x | end: ep=%08x cmd=%08x bar0=%08x bar1=%08x lnk=%08x dbg0=%08x mem=%08x rcmd=%08x restored=%u";
+static const char boot_log_wifi_ev_format[] __attribute__((section("__DATA,__firmware"))) = "[wifi-ev%u] er0: %08x %08x %08x %08x | %08x %08x %08x %08x er1: %08x %08x %08x %08x ctx rp/wp: %x/%x %x/%x sink: %08x %08x bhie: addrlo=%x hi=%x size=%x db=%x status=%x";
+static const char boot_log_wifi_ep_format[] __attribute__((section("__DATA,__firmware"))) = "[wifi-ep] st=%u bar0-mask=%08x bar0=%08x cmd=%08x rp-mem=%08x mhi: len=%x ver=%x cfg=%x bhioff=%x bhieoff=%x ctrl=%x status=%x bhi: ver=%x exec=%x st=%x err=%x";
+static const char boot_log_wifi_mhi_format[] __attribute__((section("__DATA,__firmware"))) = "[wifi-mhi] step=%d smmu=%x part=%x amss=%u segs=%u boot=%x ee=%x state=%x bhi-status=%x bhi-err=%x dbg=%x.%x.%x mhistatus=%x ms=%u bhie=%x";
+static const char boot_log_dpu_ctl0_format[] __attribute__((section("__DATA,__firmware"))) = "[dpu ctl0] top=%x start=%x fetch=%x intf flush=%x pipes=%x layers=%x master=%x | tear i1 %x/%x i2 %x/%x | flush test %x->%x %dus end %x frames %u..%u";
+static const char boot_log_direct_scanout_flips_format[] __attribute__((section("__DATA,__firmware"))) = " | flips %u mapped %u mapfail %u latch>50ms %u max %uus mean %uus released %u copied %u to boot %u | held for the GPU %u total %uus longest %uus waits>=250ms %u waits>=8ms %u";
+static const char boot_log_swap_stats_format[] __attribute__((section("__DATA,__firmware"))) = "[swap stats] validated %u kicks %u refused(in flight %u not ready %u no head %u latch %u) fence waits %u copy %u blank %u flips %u latches %u retires %u slow %u longest %uus max depth %u | rings tl=%u stall=%u dcvs=%u | scanout waits deadline %u int %u other %u woken %u";
+static const char boot_log_dpu_smmu_format[] __attribute__((section("__DATA,__firmware"))) = "[dpu smmu] %x scr0=%x idr0=%x idr1=%x | 1c00 %x %x %x cbar=%x/%x sctlr=%x ttbr0=%x%08x tcr=%x fsr=%x | 1c02 %x %x %x cbar=%x/%x sctlr=%x ttbr0=%x%08x tcr=%x fsr=%x";
+static const char boot_log_dc_fmt_00[] __attribute__((section("__DATA,__firmware"))) = "[gpu preempt] %s trig %u done %u skip %u fault %u disjoint %u wptr %u last %uus | loaded %u flight %u cntl %x | check %x %x %x %x %x f%u | dead %u rescues %u | rec0 rptr %x wptr %x err %x info %x | rec1 rptr %x wptr %x err %x info %x | cpsw irq %u last %x | switches logged %u | nudges %u";
+static const char boot_log_dc_fmt_03[] __attribute__((section("__DATA,__firmware"))) = "[gpu kick] n=%u fence=%u pending=%uus moved=%x retired after=%uus | pid=%u ibs=%u ring=%u pri=%d KiB=%u | first ib1 %x:%x rem %u ib2 rem %u | at ib1 %x:%x rem %u ib2 rem %u | +500us ib1 %x:%x rem %u ib2 rem %u";
+static const char boot_log_dc_fmt_04[] __attribute__((section("__DATA,__firmware"))) = "SHSTG001\ntag=%s\nsequence=%llu\npid=%d\nthread=%llu\nstage=%s\nphysical=%llu\nvirtual=%llu\nabsolute=%llu\nfrequency=%llu\ntimer_ctl=%llx\ntimer_deadline=%llu\ndaif=%llx\npending=%llx\ncaller=%llx\n";
+static const char boot_log_dc_fmt_07[] __attribute__((section("__DATA,__firmware"))) = "[gpu recovery] hangs %u restarts %u failed %u fence %u status %x replayed %u guilty %u kernel %u | board %u step %u st %x rbbm %x | faults ended %u last fsr %x far %x:%x fsynr %x";
+static const char boot_log_dc_fmt_11[] __attribute__((section("__DATA,__firmware"))) = "[bo memory] system %u BOs %u spans, refused %u (last %x), live %u MiB (peak %u) | kernel %u BOs | import spans %u | contiguous %u refused %u | freed after the lock %u";
+static const char boot_log_dc_fmt_13[] __attribute__((section("__DATA,__firmware"))) = "[gpu tables] mode %u aperture %x/%x check %x | cp %u cpu %u made %u freed %u live %u peak %u fail %x step %u | pages %u taken %u freed %u refused %u ias %u";
+static const char boot_log_dc_fmt_15[] __attribute__((section("__DATA,__firmware"))) = "[edge queued] E idle, P kept fp/fg/in/df/ut/bg %u/%u/%u/%u/%u/%u none %u own %u | P idle, E kept fp/fg/in/df/ut/bg %u/%u/%u/%u/%u/%u none %u own %u";
+static const char boot_log_dc_fmt_16[] __attribute__((section("__DATA,__firmware"))) = "[charger auth] state=%d attach=%d result=%d last=%d gauges=%x adapter=%d pending=%x read=%d write=%d errors=%d timeout=%d retry=%d host=%d valid=%x";
+static const char boot_log_dc_fmt_17[] __attribute__((section("__DATA,__firmware"))) = "[charger] on=%d type=%d adap=%d real=%d icl=%d max=%d mv=%d ma=%d st=%d ct=%d lvl=%d fcc=%d w=%d auth=%x lim=%x res=%d";
+static const char boot_log_dc_fmt_18[] __attribute__((section("__DATA,__firmware"))) = "[charger pd] svid=%x pdo2=%x id=%x apdo=%d watts=%d fast=%d quick=%d pps_ptf=%d fg_fast=%d version=%x adapter_mv=%d adapter_temp=%d";
+static const char boot_log_dc_fmt_19[] __attribute__((section("__DATA,__firmware"))) = "[charger pumps] ok=%d/%d bus_current=%d/%d bus_voltage=%d battery_voltage=%d";
+static const char boot_log_dc_fmt_20[] __attribute__((section("__DATA,__firmware"))) = "[audio] st=%d status=%d ans=%d map=%x sent=%d done=%d amps=%x lock=%x err=%x smmu=%x bus=%x/%x op=%x i2cfail=%d starts=%x serve=%dms";
+static const char boot_log_dc_fmt_21[] __attribute__((section("__DATA,__firmware"))) = "[amps] %x/%x/%x/%x %x/%x/%x/%x %x/%x/%x/%x %x/%x/%x/%x %x/%x/%x/%x %x/%x/%x/%x";
+static const char boot_log_dc_fmt_22[] __attribute__((section("__DATA,__firmware"))) = "[audio-glink] sent=%d deferred=%d refused=%d queued=%d asked=%d intents=%d largest=%d lastlen=%d";
+static const char boot_log_dc_fmt_23[] __attribute__((section("__DATA,__firmware"))) = "[audio-service] st=%d opens=%d closes=%d requests=%d refused=%d maps=%d press=%d peak=%d/%d late=%u holes=%u written=%llu";
+static const char boot_log_dc_fmt_24[] __attribute__((section("__DATA,__firmware"))) = "[audio-io] ahead=%d..%d behind=%d..%d frames=%u writes=%u overlap=%u/%u total=%u gaps=%u/%u int=%u/%u/%u/%u/%u/%u skew=%d..%d";
+static const char boot_log_dc_fmt_25[] __attribute__((section("__DATA,__firmware"))) = "[audio-thread] pri=%d base=%d min=%d policy=%d tc=%d period=%u comp=%u constraint=%u clock=%u/%d";
+static const char boot_log_dc_fmt_26[] __attribute__((section("__DATA,__firmware"))) = "[audio-sync] play resync=%d drift=%d..%d lead=%d capture resync=%d short=%d passed=%d";
+static const char boot_log_dc_fmt_27[] __attribute__((section("__DATA,__firmware"))) = "[mic] st=%d prm=%x rail=%d swr=%x link=%x slaves=%x id=%x/%x efuse=%x scp=%x txclk=%x vaclk=%x irq=%x params=%x rdto=%d ms=%d";
+static const char boot_log_dc_fmt_28[] __attribute__((section("__DATA,__firmware"))) = "[mic capture] st=%d status=%d asked=%d back=%d bytes=%d peak=%d mean=%d nonzero=%d";
+static const char boot_log_dc_fmt_29[] __attribute__((section("__DATA,__firmware"))) = "[mic regs] tx %x %x %x %x va %x %x %x swr %x %x %x %x %x %x %x pin %x slew %x";
+static const char boot_log_dc_fmt_30[] __attribute__((section("__DATA,__firmware"))) = "[timebase] frequency=%llu physical=%llu virtual=%llu absolute=%llu second=%llu scale=%u/%u";
+static const char boot_log_dc_fmt_31[] __attribute__((section("__DATA,__firmware"))) = "D st=%u hdr=%u gpt=%x/%x lba=%llx pres=%llu ld=%llu wr=%llu cm=%llu er=%llu pages=%llu";
+static const char boot_log_dc_fmt_32[] __attribute__((section("__DATA,__firmware"))) = "DIO wb=%u rd=%llu/%lluM/%llums wr=%llu/%lluM/%llums gate=%llums max=%lluus fl=%llu/%llums/%llu tf=%llu";
+static const char boot_log_dc_fmt_33[] __attribute__((section("__DATA,__firmware"))) = "A files=%d wr=%d same=%d fail=%d err=%d mount=%d/%d mount2=%d/%d mount3=%d/%d mount4=%d/%d mount5=%d/%d";
+static const char boot_log_dc_fmt_34[] __attribute__((section("__DATA,__firmware"))) = "K st=%d err=%x se=%x rom=%x fw=%dms irq=%d fr=%d rep=%x att=%x hall=%x en=%d i2c=%d/%x bus=%d cmd=%d auth=%x palm=%d";
+static const char boot_log_dc_fmt_35[] __attribute__((section("__DATA,__firmware"))) = "KP reports=%u idle=%u fingers=%u mixed=%u palms=%u/%u/%u beyond=%u more=%u pairs=%u travel=%u x%d-%d y%d-%d kept=%u";
+static const char boot_log_dc_fmt_36[] __attribute__((section("__DATA,__firmware"))) = "L st=%d req=%d lvl=%d a=%d b=%d xerr=%d irq=%x ea=%x eb=%x err=%d goal=%d fade=%d";
+static const char boot_log_dc_fmt_37[] __attribute__((section("__DATA,__firmware"))) = "[idle] cleared=%u refused=%u enter=%u/%u/%u/%u/%u/%u/%u/%u disallowed=%u/%u/%u/%u/%u/%u/%u/%u";
 #if (!defined(XNU_ARM64_16K_PAGES) || !XNU_ARM64_16K_PAGES) && (!defined(__ARM_16K_PG__) || !__ARM_16K_PG__)
-static const char boot_log_dc_fmt_38[] __attribute__((section("__DATA_CONST,__const"))) = "[cs sha] E %lluM/%llums/%llucpu P %lluM/%llums/%llucpu chunks %lu %llums record %llums";
+static const char boot_log_dc_fmt_38[] __attribute__((section("__DATA,__firmware"))) = "[cs sha] E %lluM/%llums/%llucpu P %lluM/%llums/%llucpu chunks %lu %llums record %llums";
 #endif
-static const char boot_log_dc_fmt_39[] __attribute__((section("__DATA_CONST,__const"))) = "REJ acc=%u rej=%u r=%u st=%x/%x/%x op=%x/%x/%x wh=%ux%u s=%llx/%llx/%llx/%llx cls=%.24s";
-static const char boot_log_dc_fmt_40[] __attribute__((section("__DATA_CONST,__const"))) = "REJ2 rect0=%u,%u,%u,%u rect1=%u,%u,%u,%u surf %llux%llu fmt=%08llx planes=%llu stride=%llu alloc=%llu len=%llu";
-static const char boot_log_dc_fmt_41[] __attribute__((section("__DATA_CONST,__const"))) = "[vm %s] n=%llu us: observe=%llu %s=%llu batch=%llu %s=%llu %s=%llu max=%llu MiB=%llu";
-static const char boot_log_dc_fmt_42[] __attribute__((section("__DATA_CONST,__const"))) = "[bo sizes] count/MiB: <=64K %u/%u | <=1M %u/%u | <=4M %u/%u | <=16M %u/%u | <=64M %u/%u | larger %u/%u";
-static const char boot_log_dc_fmt_43[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu fault place] %.20s far %llx | below %llx %lluK past end %lld | next %llx";
-static const char boot_log_dc_fmt_44[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu cp image] %x %x %x %x %x %x %x %x k%u | %x %x %x %x %x %x %x %x k%u | far %x:%x fsynr %x after %x";
-static const char boot_log_dc_fmt_45[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu windows] ovf %u/%uK/%uM %u/%uK/%uM %u/%uK/%uM %u/%uK/%uM | mount fail stage %u st %x qbase %u n %u";
-static const char boot_log_dc_fmt_46[] __attribute__((section("__DATA_CONST,__const"))) = "[coherence] %.110s | on=%u skipped map=%u unmap=%u submit=%u complete=%u | fence pauses slept=%llu spun=%llu timed out=%llu";
-static const char boot_log_dc_fmt_47[] __attribute__((section("__DATA_CONST,__const"))) = "[touch edge] installed=%u contacts=%u from_edge=%u skipped=%u install=%u/%u/%u";
-static const char boot_log_dc_fmt_48[] __attribute__((section("__DATA_CONST,__const"))) = "[submit us] n=%llu validate=%llu audit=%llu publish=%llu log=%llu ring=%llu total=%llu";
-static const char boot_log_dc_fmt_49[] __attribute__((section("__DATA_CONST,__const"))) = "[cpu throttle] busy/throttled windows, lowest MHz: d0 %u/%u %u | d1 %u/%u %u | d2 %u/%u %u";
-static const char boot_log_dc_fmt_50[] __attribute__((section("__DATA_CONST,__const"))) = "[touch doze] requests=%u refused=%u wakes after the last=%u last frame type=%u";
-static const char boot_log_dc_fmt_51[] __attribute__((section("__DATA_CONST,__const"))) = "[export] pieces=%u refused=%u generation=%u bytes=%u | complete generation=%u bytes=%u";
-static const char boot_log_dc_fmt_52[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi] st=%d v8=%x v0=%x gdsc=%x off=%x gpio=%06x ltssm=%x id=%08x lnk=%08x phy=%x";
-static const char boot_log_dc_fmt_53[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-pmic] arb=%x apids=%u regs=%u/%u gpio3=%x before=%08x.%08x.%08x write=%x after=%08x.%08x.%08x";
-static const char boot_log_dc_fmt_54[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-rails] cmd-db addresses ldob15 smpg6 smpg4 smpe4 smpg5 smpg2: %x %x %x %x %x %x";
-static const char boot_log_dc_fmt_55[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-rails] enabled-by-pmic-read=%x looked-at=%x last-wait-ms=%u total-ms=%u";
-static const char boot_log_dc_fmt_56[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-1v8] before: %08x/%08x %08x/%08x %08x/%08x %08x/%08x %08x/%08x %08x/%08x";
-static const char boot_log_dc_fmt_57[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-1v8] after: %08x/%08x %08x/%08x %08x/%08x %08x/%08x %08x/%08x %08x/%08x";
-static const char boot_log_dc_fmt_58[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-smmu] gfsr=%x gfsynr0=%x cb-fsr=%x far=%x.%x fsynr0=%x sctlr=%x tcr=%x ttbr0=%x cbar=%x";
-static const char boot_log_dc_fmt_59[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-chip] ltssm=%x hotrst=%x cookie=%x warm=%x warm-after=%x cause=%x global-before=%x after=%x mhistatus=%x->%x ee=%x aspm-ctl=%x msi-ctl=%x";
-static const char boot_log_dc_fmt_60[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-pon] ppid/owner=%x bytes08..27=%08x %08x %08x %08x %08x %08x %08x %08x sn7=%08x sid=%08x";
-static const char boot_log_dc_fmt_61[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-mhi-ms] smmu-substep=%u last-smmu-access=%x buffers=%u found=%u read=%u smmu=%u sbl=%u ctx=%u end=%u";
-static const char boot_log_dc_fmt_62[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu stall] ring fence=%u waited=%u on ring %u | cp runs %u flight %u | unfinished %u/%u | job %x | waited job %uus pending %uus";
-static const char boot_log_dc_fmt_63[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu bring-up] stage %x rows %u | first failed kernel allocation: at %u status %x bytes %u bits %u contiguous %u (%u in all)";
-static const char boot_log_dc_fmt_64[] __attribute__((section("__DATA_CONST,__const"))) = "[fence wait] calls=%u timeouts=%u last timed-out fence=%u gpu wrote=%u submitted=%u completed=%u no-job=%u refused fence=%u";
-static const char boot_log_dc_fmt_65[] __attribute__((section("__DATA_CONST,__const"))) = "[swap surfaces] %u seen, %u swaps | %uK %u segs max %uK | %uK %u segs max %uK | %uK %u segs max %uK | %uK %u segs max %uK";
-static const char boot_log_dc_fmt_66[] __attribute__((section("__DATA_CONST,__const"))) = "[dpu] st=%d hw=%x us=%u i1 en=%x cfg=%x cnt=%x f=%u..%u ln=%u vp=%u s=%x i2 en=%x cfg=%x cnt=%x f=%u..%u ln=%u vp=%u s=%x";
-static const char boot_log_dc_fmt_67[] __attribute__((section("__DATA_CONST,__const"))) = "calls=%llu refused=%llu last: st=%llx stage=%llu bytes=%llx addr=%llx | first: st=%llx stage=%llu bytes=%llx addr=%llx";
-static const char boot_log_dc_fmt_68[] __attribute__((section("__DATA_CONST,__const"))) = "[fence wake] irq=%llu fence irq=%llu passes=%llu woken=%llu slept=%llu deadline=%llu periodic woken=%llu switches=%llu";
-static const char boot_log_dc_fmt_69[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu %s] fence=%u pid=%u q=%llx ring=%u pri=%d ibs=%u KiB=%llu us=%llu src=%u lvl=%u role=%u at=%llums lat=%lluus";
-static const char boot_log_dc_fmt_70[] __attribute__((section("__DATA_CONST,__const"))) = "[qrtr] st=%d in=%d data=%d bad=%d out=%d refused=%d loc=%d/%d node=%d svcs=%d up=%d down=%d unrouted=%d req=%x";
-static const char boot_log_dc_fmt_71[] __attribute__((section("__DATA_CONST,__const"))) = "DV st=%x fail=%u/%d/%d tok=%u/%u cb=%u rpmb=%u/%u/%u/%u br=%u fw=%u addon=%u wq=%u req=%u ms=%u ufs=%u/%x/%u sect=%u";
-static const char boot_log_dc_fmt_72[] __attribute__((section("__DATA_CONST,__const"))) = "[swipe] done=%u first=%u.%03us last=%u.%03us frames=%u tap=%u.%03us home=%u.%03us library=%u.%03us..%u.%03us";
-static const char boot_log_dc_fmt_73[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu unstick] kick=%u last=%u tlb=%u drain=%u ack=%x/%x ended: kick=%u tlb=%u drain=%u longest=%u unit=%uus";
-static const char boot_log_dc_fmt_74[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu stall] far found %u (hi 0: %u) l%u %x:%x +%u: %x %x %x %x %x %x %x %x [%x] %x | read %u ibs %u dwords";
-static const char boot_log_dc_fmt_75[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu stall] ib2 found %u in ib1 #%u %x:%x +%u: %x %x | %x %x %x %x | read %u ib1 %u dwords, %u unreadable";
-static const char boot_log_dc_fmt_76[] __attribute__((section("__DATA_CONST,__const"))) = "[direct scanout] bank %x ttbr0=%x tcr=%x fsr %x->%x far=%x%08x fsynr0=%x watched %uus now sctlr=%x fsr=%x";
-static const char boot_log_dc_fmt_77[] __attribute__((section("__DATA_CONST,__const"))) = "\n[boot_log] at panic: round %u %s %llums, step '%s' for %llums, watch reports %u, gpu pool fill%s%s\n";
-static const char boot_log_dc_fmt_78[] __attribute__((section("__DATA_CONST,__const"))) = "[fence wait] outer waits=%llu us=%llu pauses outside the lock=%llu longest=%lluus unlocked polls=%llu";
-static const char boot_log_dc_fmt_79[] __attribute__((section("__DATA_CONST,__const"))) = "[scanout wait] calls=%llu timeouts=%llu asked=%llums last=%lluus min=%lluus max=%lluus mean=%lluus";
-static const char boot_log_dc_fmt_80[] __attribute__((section("__DATA_CONST,__const"))) = "armed=%us probe_ok=%d tried=%d tried_at=%us held_by_write_errors=%u diag_export_at=%us now=%us";
-static const char boot_log_dc_fmt_81[] __attribute__((section("__DATA_CONST,__const"))) = "[usb] st=%d id=%x hw=%x/%x/%x gdsc=%x/%x smmu=%x rpt=%x rails=%x vbus=%x irq=%u on=%u off=%u";
-static const char boot_log_dc_fmt_82[] __attribute__((section("__DATA_CONST,__const"))) = "[log round] last=%llums max=%llums slowest_step=%s/%llums slow_rounds=%u watch_reports=%u";
-static const char boot_log_dc_fmt_83[] __attribute__((section("__DATA_CONST,__const"))) = "[wifi-reg] ppid=%03x type=%x/%x before st=%02x en=%02x v=%02x%02x after st=%02x en=%02x";
-static const char boot_log_dc_fmt_84[] __attribute__((section("__DATA_CONST,__const"))) = "[gpu jobs] timed=%u stamped=%u >8ms=%u >16ms=%u >33ms=%u >100ms=%u longest=%uus slow=%u";
-static const char boot_log_dc_fmt_85[] __attribute__((section("__DATA_CONST,__const"))) = "[usb diag] bus=%x/%x guctl1=%x gfsr=%x dsts=%x ep=%x evcount=%x ep0=%x fsr=%x evsz=%x";
-static const char boot_log_dc_fmt_86[] __attribute__((section("__DATA_CONST,__const"))) = "[swipe2] heavy=%u.%03us controlcenter..%u.%03us notification..%u.%03us apps..%u.%03us";
+static const char boot_log_dc_fmt_39[] __attribute__((section("__DATA,__firmware"))) = "REJ acc=%u rej=%u r=%u st=%x/%x/%x op=%x/%x/%x wh=%ux%u s=%llx/%llx/%llx/%llx cls=%.24s";
+static const char boot_log_dc_fmt_40[] __attribute__((section("__DATA,__firmware"))) = "REJ2 rect0=%u,%u,%u,%u rect1=%u,%u,%u,%u surf %llux%llu fmt=%08llx planes=%llu stride=%llu alloc=%llu len=%llu";
+static const char boot_log_dc_fmt_41[] __attribute__((section("__DATA,__firmware"))) = "[vm %s] n=%llu us: observe=%llu %s=%llu batch=%llu %s=%llu %s=%llu max=%llu MiB=%llu";
+static const char boot_log_dc_fmt_42[] __attribute__((section("__DATA,__firmware"))) = "[bo sizes] count/MiB: <=64K %u/%u | <=1M %u/%u | <=4M %u/%u | <=16M %u/%u | <=64M %u/%u | larger %u/%u";
+static const char boot_log_dc_fmt_43[] __attribute__((section("__DATA,__firmware"))) = "[gpu fault place] %.20s far %llx | below %llx %lluK past end %lld | next %llx";
+static const char boot_log_dc_fmt_44[] __attribute__((section("__DATA,__firmware"))) = "[gpu cp image] %x %x %x %x %x %x %x %x k%u | %x %x %x %x %x %x %x %x k%u | far %x:%x fsynr %x after %x";
+static const char boot_log_dc_fmt_45[] __attribute__((section("__DATA,__firmware"))) = "[gpu windows] ovf %u/%uK/%uM %u/%uK/%uM %u/%uK/%uM %u/%uK/%uM | mount fail stage %u st %x qbase %u n %u";
+static const char boot_log_dc_fmt_46[] __attribute__((section("__DATA,__firmware"))) = "[coherence] %.110s | on=%u skipped map=%u unmap=%u submit=%u complete=%u | fence pauses slept=%llu spun=%llu timed out=%llu";
+static const char boot_log_dc_fmt_47[] __attribute__((section("__DATA,__firmware"))) = "[touch edge] installed=%u contacts=%u from_edge=%u skipped=%u install=%u/%u/%u";
+static const char boot_log_dc_fmt_48[] __attribute__((section("__DATA,__firmware"))) = "[submit us] n=%llu validate=%llu audit=%llu publish=%llu log=%llu ring=%llu total=%llu";
+static const char boot_log_dc_fmt_49[] __attribute__((section("__DATA,__firmware"))) = "[cpu throttle] busy/throttled windows, lowest MHz: d0 %u/%u %u | d1 %u/%u %u | d2 %u/%u %u";
+static const char boot_log_dc_fmt_50[] __attribute__((section("__DATA,__firmware"))) = "[touch doze] requests=%u refused=%u wakes after the last=%u last frame type=%u";
+static const char boot_log_dc_fmt_51[] __attribute__((section("__DATA,__firmware"))) = "[export] pieces=%u refused=%u generation=%u bytes=%u | complete generation=%u bytes=%u";
+static const char boot_log_dc_fmt_52[] __attribute__((section("__DATA,__firmware"))) = "[wifi] st=%d v8=%x v0=%x gdsc=%x off=%x gpio=%06x ltssm=%x id=%08x lnk=%08x phy=%x";
+static const char boot_log_dc_fmt_53[] __attribute__((section("__DATA,__firmware"))) = "[wifi-pmic] arb=%x apids=%u regs=%u/%u gpio3=%x before=%08x.%08x.%08x write=%x after=%08x.%08x.%08x";
+static const char boot_log_dc_fmt_54[] __attribute__((section("__DATA,__firmware"))) = "[wifi-rails] cmd-db addresses ldob15 smpg6 smpg4 smpe4 smpg5 smpg2: %x %x %x %x %x %x";
+static const char boot_log_dc_fmt_55[] __attribute__((section("__DATA,__firmware"))) = "[wifi-rails] enabled-by-pmic-read=%x looked-at=%x last-wait-ms=%u total-ms=%u";
+static const char boot_log_dc_fmt_56[] __attribute__((section("__DATA,__firmware"))) = "[wifi-1v8] before: %08x/%08x %08x/%08x %08x/%08x %08x/%08x %08x/%08x %08x/%08x";
+static const char boot_log_dc_fmt_57[] __attribute__((section("__DATA,__firmware"))) = "[wifi-1v8] after: %08x/%08x %08x/%08x %08x/%08x %08x/%08x %08x/%08x %08x/%08x";
+static const char boot_log_dc_fmt_58[] __attribute__((section("__DATA,__firmware"))) = "[wifi-smmu] gfsr=%x gfsynr0=%x cb-fsr=%x far=%x.%x fsynr0=%x sctlr=%x tcr=%x ttbr0=%x cbar=%x";
+static const char boot_log_dc_fmt_59[] __attribute__((section("__DATA,__firmware"))) = "[wifi-chip] ltssm=%x hotrst=%x cookie=%x warm=%x warm-after=%x cause=%x global-before=%x after=%x mhistatus=%x->%x ee=%x aspm-ctl=%x msi-ctl=%x";
+static const char boot_log_dc_fmt_60[] __attribute__((section("__DATA,__firmware"))) = "[wifi-pon] ppid/owner=%x bytes08..27=%08x %08x %08x %08x %08x %08x %08x %08x sn7=%08x sid=%08x";
+static const char boot_log_dc_fmt_61[] __attribute__((section("__DATA,__firmware"))) = "[wifi-mhi-ms] smmu-substep=%u last-smmu-access=%x buffers=%u found=%u read=%u smmu=%u sbl=%u ctx=%u end=%u";
+static const char boot_log_dc_fmt_62[] __attribute__((section("__DATA,__firmware"))) = "[gpu stall] ring fence=%u waited=%u on ring %u | cp runs %u flight %u | unfinished %u/%u | job %x | waited job %uus pending %uus";
+static const char boot_log_dc_fmt_63[] __attribute__((section("__DATA,__firmware"))) = "[gpu bring-up] stage %x rows %u | first failed kernel allocation: at %u status %x bytes %u bits %u contiguous %u (%u in all)";
+static const char boot_log_dc_fmt_64[] __attribute__((section("__DATA,__firmware"))) = "[fence wait] calls=%u timeouts=%u last timed-out fence=%u gpu wrote=%u submitted=%u completed=%u no-job=%u refused fence=%u";
+static const char boot_log_dc_fmt_65[] __attribute__((section("__DATA,__firmware"))) = "[swap surfaces] %u seen, %u swaps | %uK %u segs max %uK | %uK %u segs max %uK | %uK %u segs max %uK | %uK %u segs max %uK";
+static const char boot_log_dc_fmt_66[] __attribute__((section("__DATA,__firmware"))) = "[dpu] st=%d hw=%x us=%u i1 en=%x cfg=%x cnt=%x f=%u..%u ln=%u vp=%u s=%x i2 en=%x cfg=%x cnt=%x f=%u..%u ln=%u vp=%u s=%x";
+static const char boot_log_dc_fmt_67[] __attribute__((section("__DATA,__firmware"))) = "calls=%llu refused=%llu last: st=%llx stage=%llu bytes=%llx addr=%llx | first: st=%llx stage=%llu bytes=%llx addr=%llx";
+static const char boot_log_dc_fmt_68[] __attribute__((section("__DATA,__firmware"))) = "[fence wake] irq=%llu fence irq=%llu passes=%llu woken=%llu slept=%llu deadline=%llu periodic woken=%llu switches=%llu";
+static const char boot_log_dc_fmt_69[] __attribute__((section("__DATA,__firmware"))) = "[gpu %s] fence=%u pid=%u q=%llx ring=%u pri=%d ibs=%u KiB=%llu us=%llu src=%u lvl=%u role=%u at=%llums lat=%lluus";
+static const char boot_log_dc_fmt_70[] __attribute__((section("__DATA,__firmware"))) = "[qrtr] st=%d in=%d data=%d bad=%d out=%d refused=%d loc=%d/%d node=%d svcs=%d up=%d down=%d unrouted=%d req=%x";
+static const char boot_log_dc_fmt_71[] __attribute__((section("__DATA,__firmware"))) = "DV st=%x fail=%u/%d/%d tok=%u/%u cb=%u rpmb=%u/%u/%u/%u br=%u fw=%u addon=%u wq=%u req=%u ms=%u ufs=%u/%x/%u sect=%u";
+static const char boot_log_dc_fmt_72[] __attribute__((section("__DATA,__firmware"))) = "[swipe] done=%u first=%u.%03us last=%u.%03us frames=%u tap=%u.%03us home=%u.%03us library=%u.%03us..%u.%03us";
+static const char boot_log_dc_fmt_73[] __attribute__((section("__DATA,__firmware"))) = "[gpu unstick] kick=%u last=%u tlb=%u drain=%u ack=%x/%x ended: kick=%u tlb=%u drain=%u longest=%u unit=%uus";
+static const char boot_log_dc_fmt_74[] __attribute__((section("__DATA,__firmware"))) = "[gpu stall] far found %u (hi 0: %u) l%u %x:%x +%u: %x %x %x %x %x %x %x %x [%x] %x | read %u ibs %u dwords";
+static const char boot_log_dc_fmt_75[] __attribute__((section("__DATA,__firmware"))) = "[gpu stall] ib2 found %u in ib1 #%u %x:%x +%u: %x %x | %x %x %x %x | read %u ib1 %u dwords, %u unreadable";
+static const char boot_log_dc_fmt_76[] __attribute__((section("__DATA,__firmware"))) = "[direct scanout] bank %x ttbr0=%x tcr=%x fsr %x->%x far=%x%08x fsynr0=%x watched %uus now sctlr=%x fsr=%x";
+static const char boot_log_dc_fmt_77[] __attribute__((section("__DATA,__firmware"))) = "\n[boot_log] at panic: round %u %s %llums, step '%s' for %llums, watch reports %u, gpu pool fill%s%s\n";
+static const char boot_log_dc_fmt_78[] __attribute__((section("__DATA,__firmware"))) = "[fence wait] outer waits=%llu us=%llu pauses outside the lock=%llu longest=%lluus unlocked polls=%llu";
+static const char boot_log_dc_fmt_79[] __attribute__((section("__DATA,__firmware"))) = "[scanout wait] calls=%llu timeouts=%llu asked=%llums last=%lluus min=%lluus max=%lluus mean=%lluus";
+static const char boot_log_dc_fmt_80[] __attribute__((section("__DATA,__firmware"))) = "armed=%us probe_ok=%d tried=%d tried_at=%us held_by_write_errors=%u diag_export_at=%us now=%us";
+static const char boot_log_dc_fmt_81[] __attribute__((section("__DATA,__firmware"))) = "[usb] st=%d id=%x hw=%x/%x/%x gdsc=%x/%x smmu=%x rpt=%x rails=%x vbus=%x irq=%u on=%u off=%u";
+static const char boot_log_dc_fmt_82[] __attribute__((section("__DATA,__firmware"))) = "[log round] last=%llums max=%llums slowest_step=%s/%llums slow_rounds=%u watch_reports=%u";
+static const char boot_log_dc_fmt_83[] __attribute__((section("__DATA,__firmware"))) = "[wifi-reg] ppid=%03x type=%x/%x before st=%02x en=%02x v=%02x%02x after st=%02x en=%02x";
+static const char boot_log_dc_fmt_84[] __attribute__((section("__DATA,__firmware"))) = "[gpu jobs] timed=%u stamped=%u >8ms=%u >16ms=%u >33ms=%u >100ms=%u longest=%uus slow=%u";
+static const char boot_log_dc_fmt_85[] __attribute__((section("__DATA,__firmware"))) = "[usb diag] bus=%x/%x guctl1=%x gfsr=%x dsts=%x ep=%x evcount=%x ep0=%x fsr=%x evsz=%x";
+static const char boot_log_dc_fmt_86[] __attribute__((section("__DATA,__firmware"))) = "[swipe2] heavy=%u.%03us controlcenter..%u.%03us notification..%u.%03us apps..%u.%03us";
 
 extern void native_wifi_logf(int, const char *, ...) __attribute__((weak_import));
 extern void boot_cache_loader_log_capture(unsigned) __attribute__((weak_import));
@@ -1747,10 +1747,10 @@ static size_t compose(char *out, size_t cap, uint32_t slot, unsigned now) {
       at = put(out, at, cap, us, sizeof us);
     }
     if (&native_adreno_obs3_stats && native_adreno_obs3_stats[0][0]) {
-      static const char obs3_fmt[] __attribute__((section("__DATA_CONST,__const"))) =
+      static const char obs3_fmt[] __attribute__((section("__DATA,__firmware"))) =
         "[obs3 %s] sub=%llu/%llu/%llu inc=%llu/%llu/%llu/%llu/%llu/%llu/%llu/%llu/%llu "
         "skib=%llu/%llu/%llu/%llu ckib=%llu/%llu am=%llu ma=%llu mc=%llu pid=%llu skip=%llu/%llu scoped=%u sskip=%llu/%llu smode=%u";
-      static const char obs3_tag[2][4] __attribute__((section("__DATA_CONST,__const"))) = {"all", "ws"};
+      static const char obs3_tag[2][4] __attribute__((section("__DATA,__firmware"))) = {"all", "ws"};
       const unsigned scoped = (&native_adreno_maint_scoped && native_adreno_maint_scoped != ~0u) ? native_adreno_maint_scoped : 0u;
       const unsigned smode = (&native_adreno_impw_seed_skip && native_adreno_impw_seed_skip != ~0u) ? native_adreno_impw_seed_skip : 0u;
       for (unsigned slot = 0; slot < 2; ++slot) {
@@ -1772,7 +1772,7 @@ static size_t compose(char *out, size_t cap, uint32_t slot, unsigned now) {
     }
     if (&native_legacy_c2_stats && (native_legacy_c2_stats[0] || native_legacy_c2_stats[1] ||
                                     native_legacy_c2_stats[3] || native_legacy_c2_stats[5])) {
-      static const char c2_fmt[] __attribute__((section("__DATA_CONST,__const"))) =
+      static const char c2_fmt[] __attribute__((section("__DATA,__firmware"))) =
         "[mfb c2] sfi=%llu sm=%llu/%llx col=%llu/%llu dsi=%llu/%llu err=0x%x";
       const volatile uint64_t *c = native_legacy_c2_stats;
       char c2[160];
@@ -1783,7 +1783,7 @@ static size_t compose(char *out, size_t cap, uint32_t slot, unsigned now) {
       at = put(out, at, cap, c2, sizeof c2);
     }
     if (&native_legacy_e1_stats && native_legacy_e1_stats[1]) {
-      static const char e1_fmt[] __attribute__((section("__DATA_CONST,__const"))) =
+      static const char e1_fmt[] __attribute__((section("__DATA,__firmware"))) =
         "[mfb e1] mode=%llu q=%llu r0=%llu r1=%llu z=%llu fb=%llu cont=%llu/%lluus/%lluus early=%llu sw=%lluus gw=%lluus irq=%u tfb=%u";
       const volatile uint64_t *e = native_legacy_e1_stats;
       char e1[240];
@@ -1797,7 +1797,7 @@ static size_t compose(char *out, size_t cap, uint32_t slot, unsigned now) {
     }
     if (&native_legacy_scan_return && (native_legacy_scan_return[0] || native_legacy_scan_return[1] ||
                                        native_legacy_scan_return[2])) {
-      static const char scan_fmt[] __attribute__((section("__DATA_CONST,__const"))) =
+      static const char scan_fmt[] __attribute__((section("__DATA,__firmware"))) =
         "[mfb scan] chk=%u hand=%u ovl=%u";
       const volatile uint32_t *s = native_legacy_scan_return;
       char scan[96];
@@ -1808,7 +1808,7 @@ static size_t compose(char *out, size_t cap, uint32_t slot, unsigned now) {
                                      native_legacy_frame_lag[2] || native_legacy_frame_lag[3] ||
                                      native_legacy_frame_lag[4] || native_legacy_frame_lag[5] ||
                                      native_legacy_frame_lag[6] || native_legacy_frame_lag[7])) {
-      static const char lag_fmt[] __attribute__((section("__DATA_CONST,__const"))) =
+      static const char lag_fmt[] __attribute__((section("__DATA,__firmware"))) =
         "[mfb lag] -2=%u -1=%u 0=%u +1=%u +2=%u +3=%u 4+=%u unk=%u";
       const volatile uint32_t *l = native_legacy_frame_lag;
       char lag[160];
@@ -2160,14 +2160,14 @@ static size_t compose(char *out, size_t cap, uint32_t slot, unsigned now) {
     at = put(out, at, cap, row, sizeof row);
   }
   if (log_display_on && &native_dpu9_stats && native_dpu9_stats[0] != 0) {
-    static const char dpu9_fmt[] __attribute__((section("__DATA_CONST,__const"))) =
+    static const char dpu9_fmt[] __attribute__((section("__DATA,__firmware"))) =
       "[dpu9] reg=%d pres=%d fast=%d full=%d lat=%d hbb=%d err=%d dcs=%d";
     char row[140];
     const volatile int32_t *s = native_dpu9_stats;
     snprintf(row, sizeof row, dpu9_fmt, s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7]);
     at = put(out, at, cap, row, sizeof row);
     if (&native_dpu9_ubwc_diag) {
-      static const char dpu9_ubwc_fmt[] __attribute__((section("__DATA_CONST,__const"))) =
+      static const char dpu9_ubwc_fmt[] __attribute__((section("__DATA,__firmware"))) =
         "[dpu9 ubwc] mode=%d ready=%u dec=%x mdss144=%x ctrl2=%u pred=%u flips=%u uerr=%u last=%x reg=%u hbb=%u";
       const volatile uint32_t *u = native_dpu9_ubwc_diag;
       const int32_t m = &native_dpu9_ubwc_mode ? native_dpu9_ubwc_mode : 0;
@@ -2604,7 +2604,7 @@ static size_t compose(char *out, size_t cap, uint32_t slot, unsigned now) {
   }
   // Fenced WPTR writes (NativeAdrenoRing.cpp writeWptr): writes, writes dropped at least once, repeated writes, writes still dropped.
   if (log_gpu_on && (&native_gpu_fault_irq && native_gpu_fault_irq[0])) {
-    static const char kFmtGpuFaultIrq[] __attribute__((section("__DATA_CONST,__const"))) =
+    static const char kFmtGpuFaultIrq[] __attribute__((section("__DATA,__firmware"))) =
       "[gpu fault-irq] n=%u last=%x seen=%x gx=%x ao=%x ahb=%x r0=%x f=%x";
     char row[140];
     snprintf(row, sizeof row, kFmtGpuFaultIrq,
@@ -2793,7 +2793,7 @@ static size_t compose(char *out, size_t cap, uint32_t slot, unsigned now) {
   // System physical RAM and VM page counters (M6.0 RAM verification + M6.2-M6.4 wired memory tracking).
   if (&max_mem && &sane_size && &vm_page_wire_count && &vm_page_free_count) {
     char row[200];
-    static const char mem_fmt[] __attribute__((section("__DATA_CONST,__const"))) =
+    static const char mem_fmt[] __attribute__((section("__DATA,__firmware"))) =
       "[mem] max=%lluMiB actual=%lluMiB sane=%lluMiB | wire=%u(%uMiB) active=%u(%uMiB) inactive=%u(%uMiB) free=%u(%uMiB)";
     const unsigned sh = (&page_shift && page_shift >= 12 && page_shift <= 16) ? (20u - (unsigned)page_shift) : 8u;
     const unsigned int wire = vm_page_wire_count;
@@ -2943,7 +2943,7 @@ static const char *const log_group_arg[LogGroups] = {"log-gpu", "log-display", "
                                                      "log-sys"};
 static uint32_t log_group_on;
 // Tag prefixes by group, the first match wins ("gpu dcvs" before "gpu"); a tag in no list is a system row.
-static const char boot_log_tag_obs3[] __attribute__((section("__DATA_CONST,__const"))) = "obs3";
+static const char boot_log_tag_obs3[] __attribute__((section("__DATA,__firmware"))) = "obs3";
 static const struct {const char *prefix; uint8_t group;} log_tags[] = {
   {"gpu dcvs", LogPower}, {"gpu", LogGpu}, {"ring", LogGpu}, {"ib]", LogGpu}, {"fence", LogGpu}, {"metal", LogGpu}, {"mfb", LogGpu},
   {boot_log_tag_obs3, LogGpu}, {"bo ", LogGpu}, {"mem]", LogGpu}, {"maint", LogGpu}, {"submit us", LogGpu}, {"vm ", LogGpu}, {"import", LogGpu}, {"walk", LogGpu}, {"coherence", LogGpu},
@@ -3216,7 +3216,7 @@ static void writer(void *arg, wait_result_t result) {
     if (phase1 == 1 && native_legacy_phase1_snapshot &&
         text + 10 * sizeof("[direct obs] 00 ffffffffffffffff ffffffffffffffff ffffffffffffffff ffffffffffffffff") < LogSlotBlocks * LogBlock &&
         native_legacy_phase1_snapshot(direct_obs, 40)) {
-      static const char dobs_fmt[] __attribute__((section("__DATA_CONST,__const"))) =
+      static const char dobs_fmt[] __attribute__((section("__DATA,__firmware"))) =
         "[direct obs] %02x %016llx %016llx %016llx %016llx";
       for (unsigned i = 0; i < 40; i += 4) {
         char row[sizeof("[direct obs] 00 ffffffffffffffff ffffffffffffffff ffffffffffffffff ffffffffffffffff")];

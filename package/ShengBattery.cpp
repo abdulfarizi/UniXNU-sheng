@@ -90,7 +90,7 @@ extern "C" {volatile int32_t native_charger_auth_stats[32];}
 // [12] thermal_result, [13] fcc_result, [14] adc5_faults, [15] ct_ticks.
 extern "C" {volatile int32_t native_charge_thermal_stats[16];}
 
-#define SHENG_BAT_DC __attribute__((section("__DATA_CONST,__const")))
+#define SHENG_BAT_DC __attribute__((section("__DATA,__firmware")))
 
 namespace {
 // The keyboard thread only writes atomics. This service and its event source live for the platform lifetime.

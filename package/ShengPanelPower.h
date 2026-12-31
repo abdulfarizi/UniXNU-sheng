@@ -113,7 +113,7 @@ typedef struct {uint8_t len; uint8_t bytes[7];} ShengPanelCmd;
 #define SHENG_NT36532E_PRE_PPS 88u
 #define SHENG_NT36532E_POST_PPS 3u
 #ifdef __APPLE__
-#define SHENG_PP_RO_CONST __attribute__((section("__DATA_CONST,__const")))
+#define SHENG_PP_RO_CONST __attribute__((section("__DATA,__firmware")))
 #else
 #define SHENG_PP_RO_CONST
 #endif

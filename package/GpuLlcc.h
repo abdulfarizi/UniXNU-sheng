@@ -22,7 +22,7 @@
 #include <stdint.h>
 
 #ifdef __APPLE__
-#define SHENG_LLCC_RO_CONST __attribute__((section("__DATA_CONST,__const")))
+#define SHENG_LLCC_RO_CONST __attribute__((section("__DATA,__firmware")))
 #else
 #define SHENG_LLCC_RO_CONST
 #endif

@@ -16,19 +16,19 @@ static int policy_step(const char *stage, int result) {
 }
 #define POLICY_CALL(stage, expression) (policy_step(stage " enter", 0), policy_step(stage " returned", (expression)))
 
-static const char policy_head[] __attribute__((section("__DATA_CONST,__const"))) =
+static const char policy_head[] __attribute__((section("__DATA,__firmware"))) =
  "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
  "<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"
  "<plist version=\"1.0\"><dict>";
-static const char policy_watchdogd[] __attribute__((section("__DATA_CONST,__const"))) = "<key>com.apple.watchdogd</key><true/>";
+static const char policy_watchdogd[] __attribute__((section("__DATA,__firmware"))) = "<key>com.apple.watchdogd</key><true/>";
 // Bring-up isolation: hardware stacks show identityservicesd, contextstored and locationd in a
 // cycle of synchronous XPC waits. A disabled job makes its Mach service lookups fail instead of hang.
 // disable-jobs=<label>[,<label>...] (restricted label characters, bounded length).
-static const char policy_tail[] __attribute__((section("__DATA_CONST,__const"))) = "</dict></plist>\n";
+static const char policy_tail[] __attribute__((section("__DATA,__firmware"))) = "</dict></plist>\n";
 // lite=1: jobs that only reach for the network, iCloud or the photo library and have nothing to do on this tablet (no radios, no accounts),
 // all of which start at the first boot of a fresh Data and compete with SpringBoard for the CPU and for memory. The first three are the
 // cycle of synchronous XPC waits the isolation work found. Labels are the ones in the target's own LaunchDaemons.
-static const char lite_jobs[] __attribute__((section("__DATA_CONST,__const"))) =
+static const char lite_jobs[] __attribute__((section("__DATA,__firmware"))) =
  "com.apple.identityservicesd,com.apple.locationd,com.apple.CommCenter,"
  "com.apple.photoanalysisd,com.apple.mediaanalysisd,com.apple.mediastream.mstreamd,com.apple.icloud.searchpartyd,"
  "com.apple.findmy.findmybeaconingd,com.apple.financed,com.apple.softwareupdateservicesd,"
@@ -95,7 +95,7 @@ char PE_builtin_boot_args[]="owner-staged-apps=1 owner-dataprotect=1 uefi-watchd
 #endif
     ;
 #if defined(XNU_TARGET_OS_OSX) && XNU_TARGET_OS_OSX
-static const char macos_disabled_jobs[] __attribute__((section("__DATA_CONST,__const"))) =
+static const char macos_disabled_jobs[] __attribute__((section("__DATA,__firmware"))) =
  "com.apple.ReportMemoryException";
 #endif
 static char policy[6144],jobs[200],enable_jobs[200];
