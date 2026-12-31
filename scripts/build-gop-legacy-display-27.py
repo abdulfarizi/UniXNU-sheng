@@ -452,7 +452,17 @@ extern "C" int boot_progress_pulse_anchor(uintptr_t,uint64_t,unsigned,unsigned,u
 extern "C" IOReturn qcom_dsi_backlight_set_level(int32_t) {return kIOReturnUnsupported;}
 extern "C" IOReturn sheng_backlight_set_level(int32_t) {return kIOReturnUnsupported;}
 extern "C" IOReturn qcom_dsi_backlight_set_nits(int32_t) {return kIOReturnUnsupported;}
-''' + ('''// Fixture omits planar IOSurface getters; strong zero/null fallbacks keep static arm64e links free of chained-fixup imports.
+''' + ('''// macOS-only display hooks: strong stubs keep static arm64e kernel links free of chained-fixup weak imports.
+class IOService;
+extern "C" void __GLOBAL__sub_I_ShengExternalDisplay.cpp(void) {}
+extern "C" IOService *sheng_external_display_allocate(void) {return nullptr;}
+extern "C" {volatile int32_t native_als_hid_stats[8];}
+extern "C" {volatile uint32_t native_legacy_plane_stats[28];}
+extern "C" {volatile uint64_t native_legacy_video_store[8];}
+extern "C" int sheng_als_hid_active(void) {return 0;}
+extern "C" void sheng_als_hid_report_lux(uint32_t) {}
+extern "C" void sheng_ext_display_stats(uint32_t[12]) {}
+''' if not MACOS else '') + ('''// Fixture omits planar IOSurface getters; strong zero/null fallbacks keep static arm64e links free of chained-fixup imports.
 extern "C" uint64_t native_legacy_surface_plane_offset(OSObject *,uint32_t) {return 0;}
 extern "C" uint64_t native_legacy_surface_plane_stride(OSObject *,uint32_t) {return 0;}
 extern "C" uint64_t native_legacy_surface_plane_width(OSObject *,uint32_t) {return 0;}
