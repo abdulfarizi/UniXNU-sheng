@@ -454,7 +454,8 @@ extern "C" IOReturn sheng_backlight_set_level(int32_t) {return kIOReturnUnsuppor
 extern "C" IOReturn qcom_dsi_backlight_set_nits(int32_t) {return kIOReturnUnsupported;}
 ''' + ('''// macOS-only display hooks: strong stubs keep static arm64e kernel links free of chained-fixup weak imports.
 class IOService;
-extern "C" void __GLOBAL__sub_I_ShengExternalDisplay.cpp(void) {}
+extern "C" void sheng_external_display_static_init(void) __asm__("__GLOBAL__sub_I_ShengExternalDisplay.cpp");
+extern "C" void sheng_external_display_static_init(void) {}
 extern "C" IOService *sheng_external_display_allocate(void) {return nullptr;}
 extern "C" {volatile int32_t native_als_hid_stats[8];}
 extern "C" {volatile uint32_t native_legacy_plane_stats[28];}
@@ -989,7 +990,7 @@ iris_flags = ('-I', str(IRIS / 'include'), '-I', str(IRIS / 'kernel'), '-I', str
               '-I', str(IRIS / 'deps/linux/drivers/media/platform/qcom/iris'), '-I', str(ROOT / 'kits/Sm8550Platform'), '-I', str(ROOT / 'kits/ArmSmmu4K'))
 for src in (KITS / 'VideoProbe.cpp', KITS / 'VideoToolboxProbe.cpp', IRIS / 'kernel/IrisMedia.cpp', IRIS / 'kernel/VtHost.cpp',
             IRIS / 'kernel/VtParavirt.cpp'):
-    compile_cpp(src, IRIS_OUT / (src.stem + '.o'), iris_flags + ('-Os',))   # native text is short of room
+    compile_cpp(src, IRIS_OUT / (src.stem + '.o'), iris_flags + ('-Oz',))   # prelink segment headroom on iPadOS 27
 run([llvm / 'llvm-objcopy', '--remove-section=__DATA,__mod_init_func', '--globalize-symbol=__GLOBAL__sub_I_VtParavirt.cpp',
      IRIS_OUT / 'VtParavirt.o', IRIS_OUT / 'VtParavirt.late.o'])
 input_objects += [IRIS_OUT / 'VideoProbe.o', IRIS_OUT / 'VideoToolboxProbe.o', IRIS_OUT / 'IrisMedia.o', IRIS_OUT / 'VtHost.o',
