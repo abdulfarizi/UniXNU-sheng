@@ -103,7 +103,7 @@ enum {kCpuFreqRing = 32768};   // BootDiagExport.c CpuFreqRing
 
 namespace {
 #ifdef __APPLE__
-#define CF_RO_CONST __attribute__((section("__DATA_CONST,__const")))
+#define CF_RO_CONST __attribute__((section("__DATA,__firmware")))
 #else
 #define CF_RO_CONST
 #endif

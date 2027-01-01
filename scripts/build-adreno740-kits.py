@@ -64,7 +64,7 @@ local = ROOT / '.cache/firmware/sheng-gpu'
 embedded = [('_native_adreno_firmware_image', 'qcom/gmu_gen70200.bin'),
             ('_native_adreno_sqe_firmware_image', 'qcom/a740_sqe.fw'),
             ('_native_adreno_zap_image', 'qcom/sm8550/sheng/a740_zap.mbn')]
-assembly = ['.section __DATA_CONST,__const']
+assembly = ['.section __DATA,__firmware']
 for label, key in embedded:
     path = local / key
     blob = path.read_bytes() if path.is_file() else b''

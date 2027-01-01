@@ -63,4 +63,35 @@ int sheng_devauth_map_rpmb_region(uint32_t memObj, uint64_t *paOut, uint64_t *le
     return -1;
 }
 
+/* macOS compiles ShengAlsHidService.cpp and ShengExternalDisplay.cpp. iPadOS 27
+ * still address-takes those weak_import hooks, which a static arm64e kernel
+ * link rejects unless a strong definition is present. */
+volatile int32_t native_als_hid_stats[8];
+
+int sheng_als_hid_active(void) {
+    return 0;
+}
+
+void sheng_als_hid_report_lux(uint32_t mlux) {
+    (void)mlux;
+}
+
+void *sheng_external_display_allocate(void) {
+    return 0;
+}
+
+void sheng_external_display_static_init(void) __asm__("__GLOBAL__sub_I_ShengExternalDisplay.cpp");
+void sheng_external_display_static_init(void) {
+}
+
+void sheng_ext_display_stats(uint32_t out[12]) {
+    unsigned i;
+    if (!out) {
+        return;
+    }
+    for (i = 0; i < 12u; ++i) {
+        out[i] = 0;
+    }
+}
+
 #endif

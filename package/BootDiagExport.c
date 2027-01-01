@@ -15,7 +15,7 @@
 #include <IOKit/IOLib.h>
 #include <pexpert/pexpert.h>
 
-#define BDE_DC __attribute__((section("__DATA_CONST,__const")))
+#define BDE_DC __attribute__((section("__DATA,__firmware")))
 
 extern int boot_diag_request;
 extern volatile int boot_diag_status;
@@ -530,7 +530,7 @@ static int unixnu_cpufreq SYSCTL_HANDLER_ARGS {
   const size_t length = sheng_cpufreq_snapshot_text(text, sizeof text);
   return SYSCTL_OUT(req, text, length);
 }
-static const char d_cpufreq[] __attribute__((unused, section("__DATA_CONST,__const"))) =
+static const char d_cpufreq[] __attribute__((unused, section("__DATA,__firmware"))) =
     "Cached EPSS domain state and CPU governor sample (kHz, per mille, nanoseconds)";
 SYSCTL_PROC(_kern, OID_AUTO, unixnu_cpufreq, CTLTYPE_STRING | CTLFLAG_RD | CTLFLAG_LOCKED, NULL, 0, unixnu_cpufreq, "A",
             d_cpufreq);
@@ -545,7 +545,7 @@ static int unixnu_cpufreq_lut SYSCTL_HANDLER_ARGS {
   if (length != sizeof snapshot) return EOVERFLOW;
   return SYSCTL_OUT(req, &snapshot, length);
 }
-static const char d_cpufreq_lut[] __attribute__((unused, section("__DATA_CONST,__const"))) =
+static const char d_cpufreq_lut[] __attribute__((unused, section("__DATA,__firmware"))) =
     "Cached raw SM8550 EPSS frequency LUT snapshot, version 2";
 SYSCTL_PROC(_kern, OID_AUTO, unixnu_cpufreq_lut, CTLTYPE_OPAQUE | CTLFLAG_RD | CTLFLAG_LOCKED, NULL, 0, unixnu_cpufreq_lut, "S",
             d_cpufreq_lut);
@@ -1027,7 +1027,7 @@ void boot_cache_loader_log_capture(unsigned now) {
   next_read = now + 4;
   vfs_context_t ctx = vfs_context_kernel();
   vnode_t vp = NULLVP;
-  static const char path[] __attribute__((section("__DATA_CONST,__const"))) =
+  static const char path[] __attribute__((section("__DATA,__firmware"))) =
       "/private/var/log/com.apple.xpc.launchd/launchd_cache_loader.log";
   int error = vnode_open(path, FREAD, 0, 0, &vp, ctx);
   struct vnode_attr va;
@@ -1046,9 +1046,9 @@ void boot_cache_loader_log_capture(unsigned now) {
         length -= resid; last_size = va.va_data_size; last_modified = va.va_modify_time;
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wformat-nonliteral"
-        static const char f_meta[] __attribute__((section("__DATA_CONST,__const"))) =
+        static const char f_meta[] __attribute__((section("__DATA,__firmware"))) =
             "cache-loader-file: size %llu offset %llu bytes %d mtime %llu.%09u";
-        static const char f_line[] __attribute__((section("__DATA_CONST,__const"))) =
+        static const char f_line[] __attribute__((section("__DATA,__firmware"))) =
             "cache-loader-file %u: %.*s";
         native_wifi_logf(6, f_meta, last_size, offset, length,
             (unsigned long long)last_modified.tv_sec, (unsigned)last_modified.tv_nsec);
@@ -1065,7 +1065,7 @@ void boot_cache_loader_log_capture(unsigned now) {
   }
   if (vp) vnode_close(vp, FREAD, ctx);
   if (error != last_error) {
-    static const char f_err[] __attribute__((section("__DATA_CONST,__const"))) =
+    static const char f_err[] __attribute__((section("__DATA,__firmware"))) =
         "cache-loader-file: read status %d";
     last_error = error;
     native_wifi_logf(6, f_err, error);
@@ -1089,7 +1089,7 @@ void boot_cache_input_capture(user_addr_t address,uint64_t size) {
   cache_input=data;
   __atomic_store_n(&cache_input_size,(uint32_t)size,__ATOMIC_RELEASE);
 }
-static const char cache_paths[][64] __attribute__((section("__DATA_CONST,__const"))) = {
+static const char cache_paths[][64] __attribute__((section("__DATA,__firmware"))) = {
   "/System/Library/xpc/launchd.plist", "/private/var/ngpu/xpc/launchd.plist",
   "/private/var/log/com.apple.xpc.launchd/launchd_cache_loader.log"
 };
@@ -1353,8 +1353,8 @@ static void *phase1_display_data;
 static uint32_t phase1_display_size;
 static void *phase1_e1_data;
 static uint32_t phase1_e1_size;
-static const char phase1_e1_name[] __attribute__((section("__DATA_CONST,__const"))) = "kernel.phase1.e1.bin";
-static const char phase1_e1_note[] __attribute__((section("__DATA_CONST,__const"))) = "phase1-e1-budget";
+static const char phase1_e1_name[] __attribute__((section("__DATA,__firmware"))) = "kernel.phase1.e1.bin";
+static const char phase1_e1_note[] __attribute__((section("__DATA,__firmware"))) = "phase1-e1-budget";
 
 extern _Bool native_legacy_phase1_snapshot(uint64_t *, unsigned) __attribute__((weak_import));
 extern volatile uint32_t native_legacy_frame_lag[8] __attribute__((weak_import));

@@ -254,7 +254,7 @@ int main() {
     print(subprocess.run([str(oob_exe)], check=True, capture_output=True, text=True).stdout.strip())
 
 # Verify GpuPowerProbe.cpp exports sleep quiesce, gates heartbeat MMIO during sleep, computes runtime DCVS config,
-# and wires SM8550 GPU LLCC + DCVS CPUSS cap rollback + IFPC/GMU safety guards in __DATA_CONST,__const.
+# and wires SM8550 GPU LLCC + DCVS CPUSS cap rollback + IFPC/GMU safety guards in __DATA,__firmware.
 required = [
     'extern "C" void sheng_gpu_sleep_quiesce(void)',
     'gpuVote(1u)',

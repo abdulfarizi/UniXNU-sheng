@@ -169,7 +169,7 @@ volatile uint32_t native_gpu_power_stage;
 
 namespace {
 #ifdef __APPLE__
-#define GP_RO_CONST __attribute__((section("__DATA_CONST,__const")))
+#define GP_RO_CONST __attribute__((section("__DATA,__firmware")))
 #else
 #define GP_RO_CONST
 #endif

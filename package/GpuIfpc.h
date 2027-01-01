@@ -45,7 +45,7 @@
 #define SHENG_GMU_OOB_GPU_SET_CLR (1u << 31)
 
 #ifdef __APPLE__
-#define SHENG_IFPC_RO_CONST __attribute__((section("__DATA_CONST,__const")))
+#define SHENG_IFPC_RO_CONST __attribute__((section("__DATA,__firmware")))
 #else
 #define SHENG_IFPC_RO_CONST
 #endif

@@ -49,7 +49,7 @@ for source in (ROOT / 'kits/AdrenoFirmware/AdrenoFirmware.c', ROOT / 'kits/sheng
     subprocess.run(command, cwd=record['directory'], check=True)
     objects.append(obj)
 assembly = out / 'firmware.S'
-source = ['.section __DATA_CONST,__const', '.p2align 12',
+source = ['.section __DATA,__firmware', '.p2align 12',
           '.globl _native_adreno_firmware_image', '_native_adreno_firmware_image:',
           '.incbin ' + json.dumps(str(firmware)), 'Lend:', '.p2align 3',
           '.globl _native_adreno_firmware_image_size', '_native_adreno_firmware_image_size:',
